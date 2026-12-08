@@ -24,15 +24,15 @@ The app uses Windows SetupAPI and HID.DLL directly; it does not use `hidapi`.
 ## Editor
 
 - 72 × 72 pixel artwork, paint, erase, drag-to-draw, undo, redo and clear.
-- A gold dashed centre guide, enabled by default, marks the exact canvas centre at
-  grid coordinate (36, 36), between the four central pixels (35,35), (36,35),
-  (35,36), and (36,36). Toggle it with **Show center guide**.
-- The centre guide is a display-only editor aid; it is not stored in exports
-  and is never sent to the monitor.
+- Built-in **Presets** menu: Classic cross, Cross + dot, Center dot, Circle, and Circle + dot. Presets use the selected brush colour and can be undone.
+- Dark mode is enabled by default; use the header toggle to switch between dark and light themes.
+- Zoom from 25% to 400%, fit the artwork to the window, or use **Ctrl + mouse wheel**. **Ctrl + 0** restores 100% zoom. Scrollbars appear when needed.
+- A smooth gold centre ring and dashed guides mark the exact canvas centre at grid coordinate (36, 36), between the four central pixels (35,35), (36,35), (35,36), and (36,36). Toggle them with **Center guide**.
+- The optional **Square guides** overlay is a visual 6 × 6 grid of 12 × 12 pixel squares. It is display-only and does not alter upload remapping.
+- The centre and square guides are not stored in exports and are never sent to the monitor.
 - Draw with all 16 palette colours; each pixel retains its own brush colour.
-- Light canvas and darker cell/tile outlines keep black pixels clearly visible.
-- The 72 × 72 canvas marks the monitor's 24 upload tiles (6 columns × 4 rows, each 12 × 18 pixels).
-- Each upload packet has one colour-index byte for its 12 × 18 tile. The editor can encode different colours across tiles; it blocks a tile that contains multiple colours. Whether the M27Q X firmware visibly renders independently coloured tiles still needs confirmation on the physical monitor.
+- Hardware uploads still use the monitor's 24 interleaved buffers (6 columns × 4 rows, each 12 × 18 pixels), independently of the square visual overlay.
+- Each upload packet has one colour-index byte for its 12 × 18 hardware tile. The editor can encode different colours across tiles; it blocks a tile that contains multiple colours. Whether the M27Q X firmware visibly renders independently coloured tiles still needs confirmation on the physical monitor.
 - Import and export Sidekick `.bin` files. The Sidekick file itself stores one colour for the whole design, so multi-colour drawings must be exported as a Studio JSON project to preserve all colours.
 - Open and save editable Studio projects as JSON, including per-pixel palette indices.
 - Choose a connected Windows display and view its resolution and desktop centre.
